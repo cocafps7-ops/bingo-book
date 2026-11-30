@@ -413,6 +413,32 @@ h4.mini{margin:12px 0 6px;font-size:11px;letter-spacing:.12em;text-transform:upp
  .pk-pg{flex-wrap:wrap;justify-content:center}.pk-pg .hint{order:-1;width:100%;text-align:center!important}
 }
 @media (max-width:620px){table.ref{display:block;overflow-x:auto;max-width:100%;white-space:nowrap}}
+/* busca em listas longas */
+.cbx{position:relative}
+.cbx-sel{display:none!important}
+.cbx-in{width:100%;padding-right:30px!important;cursor:text;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23b8a59b' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 10px center!important}
+.cbx-l{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:80;max-height:320px;overflow:auto;background:#1a1518;border:1px solid #3a3035;border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.55);padding:4px;min-width:220px}
+.cbx-o{padding:7px 10px;border-radius:7px;cursor:pointer;font-size:14px;line-height:1.3;color:var(--text)}
+.cbx-o.hi{background:#2c2328}
+.cbx-o.on{color:#f0a3ab;font-weight:600}
+.cbx-none{padding:8px 10px;color:var(--muted);font-size:13px}
+/* técnicas da ficha agrupadas */
+#fJutsus .jgrp:first-child{margin-top:2px}
+.jgrp{display:flex;align-items:center;gap:6px}
+.jn{font-size:11px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--muted);background:#241f22;border:1px solid #3a3035;border-radius:999px;padding:1px 8px}
+a.chip.jchip{text-decoration:none;cursor:pointer;transition:border-color .15s,background .15s}
+a.chip.jchip:hover{border-color:var(--crimson);background:#2c2328}
+/* dano da ficha */
+#fDmg .res{margin-bottom:4px}
+#fDmg .ln b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.dmg-h{display:block;color:var(--muted);font-size:12px;margin-top:1px;font-weight:400}
+.dmg-b{margin:2px 0 6px!important;font-size:12.5px}
+.dmg-rk .chip.off{opacity:.42}
+.dmg-rk .chip b{margin-right:3px}
+/* aviso de salvamento compacto */
+.fs-pop{position:relative;border-color:var(--crimson)!important}
+.fs-x{position:absolute;top:10px;right:10px;width:28px;height:28px;font-size:18px;line-height:1}
+#fsWrap[hidden],#fsInfoBtn[hidden],#fsClose[hidden]{display:none!important}
 
 </style>
 </head>
@@ -426,15 +452,15 @@ h4.mini{margin:12px 0 6px;font-size:11px;letter-spacing:.12em;text-transform:upp
   <button type="button" class="iconbtn" id="sideToggle" aria-label="Recolher ou abrir a barra lateral" title="Recolher / abrir (Ctrl+B)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/></svg></button>
  </div>
  <nav class="nav" id="nav">
+  <div class="sep">Meu personagem</div>
+  <a href="#fichas" data-v="fichas" title="Fichas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></svg><span>Fichas</span></a>
+  <a href="#simulador" data-v="simulador" title="Simulador de build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg><span>Simulador de build</span></a>
+  <a href="#progresso" data-v="progresso" title="Progresso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg><span>Progresso</span></a>
   <div class="sep">Combate</div>
   <a href="#ataque" data-v="ataque" title="Ataque"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" x2="18" y1="12" y2="12"/><line x1="6" x2="2" y1="12" y2="12"/><line x1="12" x2="12" y1="6" y2="2"/><line x1="12" x2="12" y1="22" y2="18"/></svg><span>Ataque e defesa</span></a>
   <a href="#embate" data-v="embate" title="Embate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" x2="19" y1="19" y2="13"/><line x1="16" x2="20" y1="16" y2="20"/><line x1="19" x2="21" y1="21" y2="19"/><polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"/><line x1="5" x2="9" y1="14" y2="18"/><line x1="7" x2="4" y1="17" y2="20"/><line x1="3" x2="5" y1="19" y2="21"/></svg><span>Embate</span></a>
   <a href="#genjutsu" data-v="genjutsu" title="Genjutsu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>Genjutsu</span></a>
   <a href="#npcs" data-v="npcs" title="NPCs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.5 17-.5-1-.5 1h1z"/><path d="M15 22a1 1 0 0 0 1-1v-1a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20v1a1 1 0 0 0 1 1z"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="12" r="1"/></svg><span>NPCs</span></a>
-  <div class="sep">Meu personagem</div>
-  <a href="#fichas" data-v="fichas" title="Fichas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></svg><span>Fichas</span></a>
-  <a href="#simulador" data-v="simulador" title="Simulador de build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg><span>Simulador de build</span></a>
-  <a href="#progresso" data-v="progresso" title="Progresso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg><span>Progresso</span></a>
   <div class="sep">Consulta</div>
   <a href="#pergaminhos" data-v="pergaminhos" title="Pergaminhos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16"/><path d="M20 19a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-4a5 5 0 0 0-4 2 5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg><span>Pergaminhos</span></a>
  </nav>
@@ -567,8 +593,8 @@ h4.mini{margin:12px 0 6px;font-size:11px;letter-spacing:.12em;text-transform:upp
 
 <!-- ============ FICHAS ============ -->
 <div class="view" id="v-fichas">
- <div class="vhead"><div><h1>Fichas</h1><p>Importe fichas do site, ajuste os valores e escolha qual fica ativa. Tudo fica salvo só neste navegador, no seu computador: outros jogadores que usarem o Bingo Book não veem as suas fichas, e você não vê as deles.</p></div><div class="tools"><button type="button" class="pri" id="btnImpToggle">Importar ficha</button><button type="button" id="btnNewProf">Ficha em branco</button><button type="button" id="btnExport">Copiar backup</button><label class="filebtn">Restaurar backup<input type="file" id="impBackup" accept=".json,application/json" hidden></label></div></div>
- <div class="wrap w1" style="padding-bottom:0"><section class="card"><h2>Onde suas fichas ficam salvas</h2><p class="hint" style="margin-top:0">Sempre neste navegador. Para não perder nada ao trocar de navegador ou de computador, ligue o salvamento num arquivo seu: o Bingo Book grava nele a cada mudança, e em outro lugar é só abrir o mesmo arquivo.</p><div class="tools" id="fsBtns" style="margin-top:8px"></div><p class="hint" id="fsMsg"></p></section></div>
+ <div class="vhead"><div><h1>Fichas</h1><p>Importe fichas do site, ajuste os valores e escolha qual fica ativa. Tudo fica salvo só neste navegador, no seu computador: outros jogadores que usarem o Bingo Book não veem as suas fichas, e você não vê as deles.</p></div><div class="tools"><button type="button" class="sm fs-info" id="fsInfoBtn" hidden title="Onde suas fichas ficam salvas">ⓘ Onde ficam salvas</button><button type="button" class="pri" id="btnImpToggle">Importar ficha</button><button type="button" id="btnNewProf">Ficha em branco</button><button type="button" id="btnExport">Copiar backup</button><label class="filebtn">Restaurar backup<input type="file" id="impBackup" accept=".json,application/json" hidden></label></div></div>
+ <div class="wrap w1" style="padding-bottom:0" id="fsWrap"><section class="card" id="fsCard"><button type="button" class="iconbtn fs-x" id="fsClose" aria-label="Fechar" hidden>×</button><h2>Onde suas fichas ficam salvas</h2><p class="hint" style="margin-top:0">Sempre neste navegador. Para não perder nada ao trocar de navegador ou de computador, ligue o salvamento num arquivo seu: o Bingo Book grava nele a cada mudança, e em outro lugar é só abrir o mesmo arquivo.</p><div class="tools" id="fsBtns" style="margin-top:8px"></div><p class="hint" id="fsMsg"></p></section></div>
 <div class="wrap w73">
   <div>
    <section class="card" id="impCard" hidden><h2>Importar ficha do Dattebayo!</h2>
@@ -604,7 +630,7 @@ h4.mini{margin:12px 0 6px;font-size:11px;letter-spacing:.12em;text-transform:upp
    <section class="card"><h2>Fichas salvas</h2><div class="flist" id="fList"></div></section>
    <div id="fJSlot"><section class="card" id="edJCard"><h2>Técnicas desta ficha</h2><div id="fJutsus"></div>
     <div class="tools" style="margin-top:8px"><button type="button" class="pri" id="jPick">Adicionar técnica</button></div>
-    <h3 class="sub">Jutsus básicos da academia (extras)</h3><div class="summary" id="fExtras"></div></section></div>
+    <h3 class="sub">Jutsus básicos da academia (extras)</h3><div class="summary" id="fExtras"></div></section><section class="card" id="fDmgCard"><h2>Dano da ficha</h2><div id="fDmg"></div></section></div>
   </div>
  </div>
 </div>
@@ -1985,7 +2011,7 @@ const idb=(mode,fn)=>new Promise((res,rej)=>{try{const r=indexedDB.open('dtbCalc
 const packData=()=>JSON.stringify({dtbCalc:1,savedAt:new Date().toISOString(),profiles:ST.profiles,embate:ST.embate},null,1);
 function fileAutoSave(){if(!FH||!FH_OK)return;clearTimeout(fsT);fsT=setTimeout(async()=>{try{const w=await FH.createWritable();await w.write(packData());await w.close();fsStatus('Salvo em “'+FH.name+'” às '+new Date().toLocaleTimeString('pt-BR').slice(0,5)+'.')}catch(e){FH_OK=false;fsStatus('Perdi a permissão do arquivo. Clique em “Reconectar”.',true)}},600)}
 function fsStatus(m,bad){const el=$('fsMsg');if(el){el.textContent=m;el.style.color=bad?'var(--warn)':'var(--good)'}renderFsBtns()}
-function renderFsBtns(){const b=$('fsBtns');if(!b)return;b.innerHTML=FS_OK?(FH&&!FH_OK?`<button type="button" class="pri" id="fsRe">Reconectar a “${esc(FH.name)}”</button>`:'')+`<button type="button" id="fsNew">${FH?'Trocar arquivo de salvamento':'Salvar automaticamente num arquivo…'}</button><button type="button" id="fsOpen">Abrir arquivo de fichas…</button>`:`<button type="button" id="fsDown">Baixar arquivo de fichas</button><label class="filebtn">Abrir arquivo de fichas<input type="file" id="fsIn" accept=".json,application/json" hidden></label>`;
+function renderFsBtns(){const b=$('fsBtns');if(!b)return;setTimeout(fsMode,0);b.innerHTML=FS_OK?(FH&&!FH_OK?`<button type="button" class="pri" id="fsRe">Reconectar a “${esc(FH.name)}”</button>`:'')+`<button type="button" id="fsNew">${FH?'Trocar arquivo de salvamento':'Salvar automaticamente num arquivo…'}</button><button type="button" id="fsOpen">Abrir arquivo de fichas…</button>`:`<button type="button" id="fsDown">Baixar arquivo de fichas</button><label class="filebtn">Abrir arquivo de fichas<input type="file" id="fsIn" accept=".json,application/json" hidden></label>`;
  if($('fsRe'))$('fsRe').onclick=async()=>{try{if(await FH.requestPermission({mode:'readwrite'})==='granted'){FH_OK=true;await loadFromHandle(true)}}catch(e){fsStatus('Não consegui reconectar: escolha o arquivo de novo.',true)}};
  if($('fsNew'))$('fsNew').onclick=async()=>{try{const h=await showSaveFilePicker({suggestedName:'fichas-dattebayo.json',types:[{description:'Fichas do Bingo Book',accept:{'application/json':['.json']}}]});FH=h;FH_OK=true;await idb('readwrite',st=>st.put(h,'fh'));fileAutoSave();fsStatus('Pronto: tudo o que você mudar é salvo sozinho em “'+h.name+'”.')}catch(e){if(e&&e.name!=='AbortError')fsStatus('Este navegador ou esta página não deixou escolher arquivo. Use “Copiar backup”.',true)}};
  if($('fsOpen'))$('fsOpen').onclick=async()=>{try{const[h]=await showOpenFilePicker({types:[{description:'Fichas do Bingo Book',accept:{'application/json':['.json']}}]});FH=h;if(await h.requestPermission({mode:'readwrite'})==='granted')FH_OK=true;await idb('readwrite',st=>st.put(h,'fh'));await loadFromHandle(true)}catch(e){if(e&&e.name!=='AbortError')fsStatus('Não consegui abrir o arquivo.',true)}};
@@ -2325,7 +2351,7 @@ function npcImport(){modal('Importar NPC',`<p class="hint" style="margin-top:0">
   catch(e){$('imMsg').innerHTML='<span class="no">O código está incompleto ou corrompido. Peça para copiar de novo, inteiro.</span>'}}}
 
 /* ================= NPCs ================= */
-function mountEd(w){const E=$('edCard'),J=$('edJCard');if(w==='n'){$('nEdSlot').appendChild(E);$('nJSlot').appendChild(J)}else{$('fEdSlot').appendChild(E);$('fJSlot').appendChild(J)}}
+function mountEd(w){const E=$('edCard'),J=$('edJCard'),K=$('fDmgCard');if(w==='n'){$('nEdSlot').appendChild(E);$('nJSlot').appendChild(J);$('nJSlot').appendChild(K)}else{$('fEdSlot').appendChild(E);$('fJSlot').appendChild(J);$('fJSlot').appendChild(K)}}
 const npcs=()=>ST.profiles.filter(x=>x.npc);
 function renderNpcs(){const L=npcs();if(!ED||!profById(ED)||!profById(ED).npc){const k=ST.ui.npcEd;ED=(k&&L.some(x=>x.id===k))?k:(L[0]&&L[0].id)||null}
  if(ED){mountEd('n');$('nEdWrap').hidden=false;renderFichas()}else{mountEd('f');$('nEdWrap').hidden=true;renderNpcGrid()}}
@@ -2400,6 +2426,7 @@ function initFichas(){
  $('btnImpToggle').onclick=()=>{$('impCard').hidden=!$('impCard').hidden};
  $('btnNewProf').onclick=()=>{const p=blankProfile('Nova ficha');ST.profiles.push(p);ST.active=p.id;save();fillProfSel();renderFichas()};
  $('btnImp').onclick=doImport;
+ $('fsInfoBtn').onclick=()=>{FS_OPEN=!FS_OPEN;fsMode()};$('fsClose').onclick=()=>{FS_OPEN=false;fsMode()};
  $('btnExport').onclick=()=>{copyTxt(JSON.stringify({dtbCalc:1,profiles:ST.profiles}),'impMsg');$('impCard').hidden=false;toast('Backup copiado. Guarde num bloco de notas; para restaurar, cole na caixa de importar.',false,'impMsg')};
  $('impBackup').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);(o.profiles||[]).forEach(p=>{const i=ST.profiles.findIndex(x=>x.id===p.id);if(i>=0)ST.profiles[i]=p;else ST.profiles.push(p)});save();fillProfSel();renderFichas();toast('Backup restaurado.',false,'impMsg')}catch(err){toast('Arquivo inválido.',true,'impMsg')}})};
  const clOpts=DB.cl.map(c=>c.s==='hyuga'?opt('hyuga','Hyūga (ramo secundário)')+opt('hyuga:soke','Hyūga (ramo principal)'):opt(c.s,c.n)).join('');$('npcClan').innerHTML=opt('','Sem clã')+clOpts;$('edClan').innerHTML=opt('','— escolher clã —')+clOpts;
@@ -2428,14 +2455,14 @@ function doImport(){const raw=$('impTxt').value;if(!raw.trim()){toast('Cole o te
  let p=$('impReplace').checked&&ST.profiles.find(x=>norm(x.name)===norm(P.name));const isNew=!p;if(!p){p=blankProfile(P.name);ST.profiles.push(p)}ST.profiles=ST.profiles.filter(x=>x===p||!(x.name==='Minha ficha'&&!x.tal.length&&!x.jutsus.length&&!x.hbs.length));
  Object.assign(p,{name:P.name,village:P.village||p.village,grad:(P.grad||p.grad).replace('Chunin','Chūnin'),clan:P.clan||p.clan,peric:P.peric,hpBase:P.hpBase,hpExtra:P.hpExtra,ckBase:P.ckBase,ckExtra:P.ckExtra,st:P.st,missions:P.missions,ptsHPCK:P.ptsHPCK,ptsAttr:P.ptsAttr,trainAttr:P.trainAttr,trainSt:P.trainSt});
  PRIM.forEach(k=>{if(P.attr[k]!=null)p.attr[k]=P.attr[k]});SEC.forEach(k=>{if(P.sec[k]!=null)p.sec[k]=P.sec[k]});
- p.tal=[].concat(P.vant.map(t=>({n:t.n,v:1,pts:t.pts,inato:t.inato,det:t.det})),P.vantAdq.map(t=>({n:t.n,v:1,pts:t.pts,det:t.det,adq:true})),P.desv.map(t=>({n:t.n,v:0,pts:t.pts,det:t.det})));
+ ST.ui.fsSeen=true;p.tal=[].concat(P.vant.map(t=>({n:t.n,v:1,pts:t.pts,inato:t.inato,det:t.det})),P.vantAdq.map(t=>({n:t.n,v:1,pts:t.pts,det:t.det,adq:true})),P.desv.map(t=>({n:t.n,v:0,pts:t.pts,det:t.det})));
  const keepPlanned=(p.jutsus||[]).filter(j=>j.note||j.planned);
  p.hbs=P.hbs.map(h=>{const d=DB.hb.find(x=>norm(x.n)===norm(h.n));return{n:h.n,s:d?d.s:norm(h.n).replace(/ /g,'-'),st:h.st}});
  const js=[];P.hbs.forEach(h=>h.j.forEach(n=>{const t=findTech(n);js.push(t?{slug:t.s,n:t.n,hb:norm(h.n)}:{n,r:'C',t:['NINJUTSU'],el:[],c:['O'],g:['S'],hb:norm(h.n)})}));
  keepPlanned.forEach(j=>{if(!js.some(x=>norm(x.n)===norm(j.n)))js.push(j)});p.jutsus=js;
  p.extras=P.extras.length?P.extras:p.extras;
  ST.active=p.id;save();fillProfSel();renderFichas();toast((isNew?'Ficha criada: ':'Ficha atualizada: ')+P.name+' ('+js.length+' técnicas derivadas).',false,'impMsg');$('impTxt').value=''}
-function renderFichas(){const p=ed();if(!p)return;$('fichaName').textContent=p.name+(p.npc?' (NPC)':'');document.querySelectorAll('#edCard .npc-only').forEach(x=>x.hidden=!p.npc);$('avUrl').value=p.img&&!/^data:/.test(p.img)?p.img:'';
+function renderFichas(){fsMode();const p=ed();if(!p)return;$('fichaName').textContent=p.name+(p.npc?' (NPC)':'');document.querySelectorAll('#edCard .npc-only').forEach(x=>x.hidden=!p.npc);$('avUrl').value=p.img&&!/^data:/.test(p.img)?p.img:'';
  document.querySelectorAll('#edCard [data-k]').forEach(el=>{const v=p[el.dataset.k];el.value=v==null?'':v});
  $('fHpT').value=hpMax(p);$('fCkT').value=ckMax(p);$('fStSum').textContent='· HP '+hpMax(p)+' · Chakra '+ckMax(p)+' · Vigor '+(p.st||0);$('fHbSum').textContent=p.hbs.length?'· '+p.hbs.map(h=>h.n).join(', '):'';
  $('avBox').style.backgroundImage=p.img?'url('+p.img+')':'';$('avBox').textContent=p.img?'':(p.name||'?')[0];
@@ -2458,11 +2485,60 @@ function renderFichas(){const p=ed();if(!p)return;$('fichaName').textContent=p.n
  document.querySelectorAll('[data-sel]').forEach(b=>b.onclick=()=>{ST.active=b.dataset.sel;save();fillProfSel();renderFichas()});
  document.querySelectorAll('[data-dup]').forEach(b=>b.onclick=()=>{const o=JSON.parse(JSON.stringify(profById(b.dataset.dup)));o.id='p'+Date.now().toString(36);o.name+=' (cópia)';ST.profiles.push(o);save();fillProfSel();renderFichas()});
  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(!confirm2(b,'Confirmar?'))return;ST.profiles=ST.profiles.filter(x=>x.id!==b.dataset.del);if(!profById(ST.active))ST.active=ST.profiles[0].id;save();fillProfSel();renderFichas()});
- const js=pJutsus(p);$('fJutsus').innerHTML=js.length?js.map((t,i)=>`<div class="ln"><span><a href="#" data-jd="${i}">${esc(t.n)}</a> <span class="hint">· ${t.r==='VAR'?'Rank —':'Rank '+t.r} · ${(t.t||[]).map(typeTxt).join('/')}${t._j.note?' · <span class="wa">'+esc(t._j.note)+'</span>':''}${t._j.planned?' · planejada':''}${t.custom?' · manual':''}</span></span><span class="tools"><button type="button" class="sm" data-je="${i}" aria-label="Editar">✎</button><button type="button" class="sm" data-jr="${i}" aria-label="Remover">×</button></span></div>`).join(''):'<p class="hint">Nenhuma técnica derivada. Procure no Simulador ou adicione manualmente.</p>';
- document.querySelectorAll('[data-jd]').forEach(a=>a.onclick=e=>{e.preventDefault();const t=js[+a.dataset.jd];modal(t.n,techChips(t)+techFull(t))});
- document.querySelectorAll('[data-je]').forEach(b=>b.onclick=()=>editJutsu(+b.dataset.je));
- document.querySelectorAll('[data-jr]').forEach(b=>b.onclick=()=>{p.jutsus.splice(+b.dataset.jr,1);save();renderFichas()});
+ const js=pJutsus(p);{const grp=new Map();js.forEach((t,i)=>{const k=t._j.hb||(t.rs||[]).find(s=>p.hbs.some(h=>h.s===s))||(t.rs||[])[0]||'_';if(!grp.has(k))grp.set(k,[]);grp.get(k).push(i)});
+  const order=[...p.hbs.map(h=>h.s).filter(s=>grp.has(s)),...[...grp.keys()].filter(k=>k!=='_'&&!p.hbs.some(h=>h.s===k)),...(grp.has('_')?['_']:[])];
+  const hbN=s=>s==='_'?'Sem habilidade base (extras)':(p.hbs.find(h=>h.s===s)||DB.hb.find(h=>h.s===s)||{n:s}).n;
+  $('fJutsus').innerHTML=js.length?order.map(k=>`<h3 class="sub jgrp">${esc(hbN(k))} <span class="jn">${grp.get(k).length}</span></h3><div class="summary">${grp.get(k).map(i=>{const t=js[i];const fl=[t._j.planned?'planejada':'',t._j.note||'',t.custom?'manual':''].filter(Boolean).join(' · ');return`<a href="#" class="chip jchip${fl?' warn':''}" data-jd="${i}" title="${esc(fl||'Ver, editar ou remover')}">${esc(t.n)} · ${t.r==='VAR'?'—':t.r}</a>`}).join('')}</div>`).join(''):'<p class="hint">Nenhuma técnica derivada. Procure no Simulador ou adicione manualmente.</p>'}
+ document.querySelectorAll('#fJutsus [data-jd]').forEach(a=>a.onclick=e=>{e.preventDefault();const i=+a.dataset.jd,t=js[i];const fl=[t._j.planned?'Planejada':'',t._j.note?'Nota: '+esc(t._j.note):'',t.custom?'Técnica manual':''].filter(Boolean);
+  modal(t.n,(fl.length?'<p class="hint wa" style="margin-top:0">'+fl.join(' · ')+'</p>':'')+techChips(t)+techFull(t)+`<div class="tools" style="margin-top:12px"><button type="button" id="jdEd">Editar nesta ficha</button><button type="button" id="jdRm">Remover da ficha</button></div>`);
+  $('jdEd').onclick=()=>{$('mBg').hidden=true;editJutsu(i)};$('jdRm').onclick=()=>{if(!confirm2($('jdRm'),'Confirmar remoção?'))return;p.jutsus.splice(i,1);save();$('mBg').hidden=true;renderFichas()}});
+ renderDmg(p);
  $('fExtras').innerHTML=BASICOS.map(b=>chip(esc(b.n)+' · '+b.r)).join('');if(ED)renderNpcGrid()}
+function maxRankFor(p,cat){let m='';['D','C','B','A','S'].forEach(r=>{if(Object.entries(REQ[cat][r]).every(([k,v])=>(+p.attr[k]||0)>=v))m=r});return m}
+function renderDmg(p){const el=$('fDmg');if(!el)return;const a=p.attr||{},s=p.sec||{},D=der(a);const has=n=>(p.tal||[]).some(t=>norm(t.n).startsWith(norm(n)));
+ if(has('Músculos de Aço'))D.forDmg=15*(+a['Força']||0);const comb=5*(+s.Combate||0),fut=2*(+s['Fūton']||0),kat=5*(+s.Katon||0);
+ const ln=(l,v,h)=>`<div class="ln"><span>${l}${h?'<small class="dmg-h">'+h+'</small>':''}</span><b>${v}</b></div>`;
+ const RR=['D','C','B','A','S'];
+ const ranks=(cat,f)=>{const m=maxRankFor(p,cat),mi=m?RR.indexOf(m):-1;return'<div class="summary dmg-rk">'+RR.map((r,i)=>{const miss=Object.entries(REQ[cat][r]).filter(([k,v])=>(+a[k]||0)<v).map(([k,v])=>PRIM_SHORT[k]+' '+v).join(', ');return`<span class="chip${i<=mi?' good':' off'}" title="${esc(i<=mi?'liberado':'falta: '+miss)}"><b>${r}</b> ${f(r)}</span>`}).join('')+'</div>'};
+ const why=(arr)=>arr.filter(x=>x[1]).map(x=>x[0]+' '+x[1]).join(' + ');
+ const bas=15+D.forDmg+comb;const tb=D.taiBonus+D.forDmg+comb,nb=D.ninBonus,gb=D.genBonus;
+ let H='<p class="hint" style="margin-top:0">Valores antes da potência. Golpes somam +5 por ponto de p; técnicas, +'+(has('Mestre em Ninjutsu')?'3% (ninjutsu) / ':'')+(has('Músculos de Aço')?'4% (taijutsu) / ':'')+'2% por ponto de p sobre o dano.</p>';
+ H+='<h3 class="sub">Golpe básico <span class="jn">potência: Força '+(+a['Força']||0)+'</span></h3><div class="res">'+
+  ln('Contundente (soco, chute)',bas+' + 5·p','15'+(D.forDmg?' + Força '+D.forDmg:'')+(comb?' + Combate '+comb:''))+
+  ln('Kunai · Shuriken <span class="hint">(Rank E)</span>',bas,'perfurocortante · sangramento '+(fut?'3·p + '+fut:'3·p')+'/turno')+
+  ln('Fūma Shuriken <span class="hint">(Rank D)</span>',bas+10,'+10 da arma · sangramento '+(fut?'3·p + '+fut:'3·p')+'/turno')+
+  ln('Senbon <span class="hint">(Rank E)</span>',15+comb,'não soma Força · potência pela Velocidade ('+(+a.Velocidade||0)+')')+
+  ln('Kibaku Fuda <span class="hint">(explosão pequena)</span>',(bas+10+20)+' + 5·p','+10 da arma + 20 da explosão · queimadura 1º grau '+(kat?'5·p + '+kat:'5·p'))+'</div>';
+ H+='<h3 class="sub">Taijutsu <span class="jn">potência: Taijutsu '+(+a.Taijutsu||0)+' + rank</span></h3>'+(tb?'<p class="hint dmg-b">poder do rank + '+tb+' ('+why([['Taijutsu',D.taiBonus],['Força',D.forDmg],['Combate',comb]])+')</p>':'')+ranks('Taijutsu',r=>POWER[r]+tb);
+ const nx=[s.Raiton?'Raiton ofensivo +'+10*s.Raiton:'',s.Doton?'Doton defensivo +'+10*s.Doton:'',s.Suiton?'Suiton com água +'+5*s.Suiton:'',s.Kekkaijutsu?'barreiras +'+15*s.Kekkaijutsu:''].filter(Boolean);
+ H+='<h3 class="sub">Ninjutsu <span class="jn">potência: Ninjutsu '+(+a.Ninjutsu||0)+' + rank</span></h3>'+(nb?'<p class="hint dmg-b">poder do rank + '+nb+' (Ninjutsu)</p>':'')+ranks('Ninjutsu',r=>POWER[r]+nb)+(nx.length?'<p class="hint dmg-b">Secundários: '+nx.join(' · ')+'</p>':'');
+ H+='<h3 class="sub">Genjutsu <span class="jn">potência: Genjutsu '+(+a.Genjutsu||0)+' + '+D.genPot+(has('Mestre em Genjutsu')?' + 1':'')+'</span></h3><p class="hint dmg-b">dano psicológico'+(gb?' · força +'+gb+' (não aumenta o dano)':'')+'</p>'+ranks('Genjutsu',r=>GEN[r].d?GEN[r].d:'—');
+ if(s.Nagashi||has('Chakra Nagashi'))H+='<p class="hint dmg-b">Chakra Nagashi: +10 de dano por ponto de Ninjutsu ('+10*(+a.Ninjutsu||0)+')'+(s.Nagashi?' + Nagashi '+2*s.Nagashi:'')+', por 10 CH.</p>';
+ el.innerHTML=H}
+let FS_OPEN=false;
+function fsMode(){const c=$('fsWrap'),b=$('fsInfoBtn');if(!c||!b)return;if(!ST.ui.fsSeen&&ST.profiles.some(x=>!x.npc&&((x.jutsus||[]).length||(x.tal||[]).length))){ST.ui.fsSeen=true;save()}
+ const need=FH&&!FH_OK;const compact=!!ST.ui.fsSeen&&!need;c.hidden=compact&&!FS_OPEN;b.hidden=!compact;$('fsClose').hidden=!compact;b.classList.toggle('pri',FS_OPEN&&compact);c.classList.toggle('fs-pop',compact)}
+/* ===== listas longas viram campo com busca ===== */
+const CB_V=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value');
+function comboSel(sel){if(sel.dataset.cb)return;sel.dataset.cb='1';const w=document.createElement('div');w.className='cbx';sel.parentNode.insertBefore(w,sel);w.appendChild(sel);sel.classList.add('cbx-sel');
+ const inp=document.createElement('input');inp.type='text';inp.className='cbx-in';inp.autocomplete='off';inp.spellcheck=false;inp.placeholder='digite para buscar…';const ls=document.createElement('div');ls.className='cbx-l';ls.hidden=true;w.appendChild(inp);w.appendChild(ls);
+ const cur=()=>{const o=sel.options[sel.selectedIndex];return o?o.text:''};const sync=()=>{if(document.activeElement!==inp)inp.value=cur()};
+ Object.defineProperty(sel,'value',{get(){return CB_V.get.call(sel)},set(v){CB_V.set.call(sel,v);sync()},configurable:true});
+ new MutationObserver(sync).observe(sel,{childList:true,subtree:true,attributes:true});
+ let hi=0,items=[];
+ const draw=()=>{const q=inp.value===cur()?'':norm(inp.value);items=[...sel.options].filter(o=>!o.disabled&&(!q||norm(o.text).includes(q)));if(q)items.sort((x,y)=>(norm(x.text).startsWith(q)?0:1)-(norm(y.text).startsWith(q)?0:1));hi=Math.max(0,Math.min(hi,items.length-1));
+  ls.innerHTML=items.length?items.map((o,i)=>`<div class="cbx-o${i===hi?' hi':''}${o.value===sel.value?' on':''}" data-i="${i}">${esc(o.text)}</div>`).join(''):'<div class="cbx-none">Nada encontrado</div>';const h=ls.querySelector('.hi');if(h)h.scrollIntoView({block:'nearest'})};
+ const open=()=>{ls.hidden=false;hi=Math.max(0,[...sel.options].filter(o=>!o.disabled).indexOf(sel.options[sel.selectedIndex]));draw()};
+ const close=()=>{ls.hidden=true;inp.value=cur()};
+ const pick=o=>{if(!o)return;CB_V.set.call(sel,o.value);close();inp.blur();sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}))};
+ inp.addEventListener('focus',()=>{inp.select();open()});inp.addEventListener('click',()=>{if(ls.hidden)open()});
+ inp.addEventListener('input',()=>{hi=0;ls.hidden=false;draw()});
+ inp.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();if(ls.hidden)open();else{hi=Math.min(items.length-1,hi+1);draw()}}else if(e.key==='ArrowUp'){e.preventDefault();hi=Math.max(0,hi-1);draw()}else if(e.key==='Enter'){e.preventDefault();if(!ls.hidden)pick(items[hi])}else if(e.key==='Escape'){close();inp.blur()}else if(e.key==='Tab')close()});
+ inp.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==inp)close()},120));
+ ls.addEventListener('mousedown',e=>{e.preventDefault();const d=e.target.closest('[data-i]');if(d)pick(items[+d.dataset.i])});
+ inp.value=cur()}
+let cbT=0;function comboScan(){cbT=0;document.querySelectorAll('select:not([data-cb])').forEach(s=>{if(s.options.length>=15||s.dataset.combo)comboSel(s)})}
+new MutationObserver(()=>{if(!cbT)cbT=requestAnimationFrame(comboScan)}).observe(document.body,{childList:true,subtree:true});
 function editJutsu(i){const p=ed();const j=p.jutsus[i];const t=pJutsus(p)[i];const c=j.custom||{};
  modal('Editar técnica',`<p class="hint">${j.slug?'Ligada ao banco: '+esc(t.n)+'. Os campos abaixo sobrescrevem só nesta ficha.':'Técnica manual.'}</p><div class="g3"><label>Nome<input type="text" id="ejN" value="${esc(j.slug?(c.n||t.n):j.n)}"></label><label>Rank<select id="ejR">${['E','D','C','B','A','S','S+','VAR'].map(r=>opt(r,r==='VAR'?'—':r,(c.r||t.r)===r)).join('')}</select></label><label>Tipo<select id="ejT">${['NINJUTSU','TAIJUTSU','NINTAIJUTSU','GENJUTSU','BUKIJUTSU','FUINJUTSU','KEKKAIJUTSU','BUNSHINJUTSU'].map(x=>opt(x,TYPE_TXT[x],(c.t||t.t||[])[0]===x)).join('')}</select></label></div>
  <div class="g4" style="margin-top:8px"><label>Classe<select id="ejC">${['O','D','S'].map(x=>opt(x,CLS_TXT[x],((c.c||t.c||['O'])[0])===x)).join('')}</select></label><label>Alcance<select id="ejG">${['S','M','L'].map(x=>opt(x,RNG_TXT[x],((c.g||t.g||['S'])[0])===x)).join('')}</select></label><label>Elemento<select id="ejE">${ELS.map(e=>opt(e,e||'—',elKey((c.el||t.el||[])[0]||'')===elKey(e))).join('')}</select></label><label>HB<select id="ejH">${opt('','—')}${p.hbs.map(h=>opt(h.s,h.n,j.hb===h.s)).join('')}</select></label></div>
